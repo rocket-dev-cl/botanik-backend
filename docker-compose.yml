@@ -1,0 +1,26 @@
+# MySQL para desarrollo. Alternativa a instalar MySQL en el equipo.
+#   docker compose up -d --wait   levanta la base en localhost:3306 y espera a que acepte conexiones
+#   docker compose down      la detiene (los datos quedan en el volumen)
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: botanik-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: botanik
+      MYSQL_DATABASE: botanik
+      TZ: America/Santiago
+    ports:
+      - "3306:3306"
+    volumes:
+      - botanik-datos:/var/lib/mysql
+    # La primera vez MySQL tarda unos segundos en crear la base: --wait espera esto.
+    # Se prueba por TCP: durante la inicializacion MySQL corre un servidor temporal
+    # sin red, que por socket local ya responde pero todavia no acepta a la API.
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--protocol=TCP", "-uroot", "-pbotanik"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  botanik-datos:
