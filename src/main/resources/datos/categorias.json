@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plantas",
+    "nombre": "Plantas",
+    "subcategorias": [
+      {
+        "id": "interior",
+        "nombre": "Interior"
+      },
+      {
+        "id": "exterior",
+        "nombre": "Exterior"
+      }
+    ]
+  },
+  {
+    "id": "maceteros",
+    "nombre": "Maceteros",
+    "subcategorias": [
+      {
+        "id": "interior",
+        "nombre": "Interior"
+      },
+      {
+        "id": "exterior",
+        "nombre": "Exterior"
+      }
+    ]
+  },
+  {
+    "id": "sustratos-fertilizantes",
+    "nombre": "Sustratos y fertilizantes",
+    "subcategorias": [
+      {
+        "id": "sustratos",
+        "nombre": "Sustratos"
+      },
+      {
+        "id": "fertilizantes",
+        "nombre": "Fertilizantes"
+      }
+    ]
+  },
+  {
+    "id": "herramientas",
+    "nombre": "Herramientas",
+    "subcategorias": [
+      {
+        "id": "poda",
+        "nombre": "Poda"
+      },
+      {
+        "id": "cultivo",
+        "nombre": "Cultivo"
+      },
+      {
+        "id": "riego",
+        "nombre": "Riego"
+      }
+    ]
+  }
+]
