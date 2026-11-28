@@ -1,5 +1,6 @@
 package cl.botanik.servicio;
 
+import cl.botanik.dto.BoletaDto;
 import cl.botanik.dto.UsuarioDto;
 import cl.botanik.dto.UsuarioSolicitud;
 import cl.botanik.excepcion.ConflictoException;
@@ -54,6 +55,12 @@ public class UsuarioServicio {
     @Transactional(readOnly = true)
     public UsuarioDto obtener(String run) {
         return UsuarioDto.desde(buscar(run));
+    }
+
+    @Transactional(readOnly = true)
+    public List<BoletaDto> boletasDe(String run) {
+        buscar(run);
+        return boletas.findByUsuarioRunOrderByIdDesc(normalizarRun(run)).stream().map(BoletaDto::desde).toList();
     }
 
     /** Registro publico desde la tienda: el perfil es siempre cliente. */
