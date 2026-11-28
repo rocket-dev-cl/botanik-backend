@@ -1,0 +1,90 @@
+[
+  {
+    "run": "123456785",
+    "nombre": "Camila",
+    "apellidos": "Rojas Fuentes",
+    "correo": "camila.rojas@profesor.duoc.cl",
+    "fechaNacimiento": "1988-03-14",
+    "tipo": "administrador",
+    "region": "13",
+    "comuna": "13123",
+    "direccion": "Avenida Providencia 1234, departamento 802"
+  },
+  {
+    "run": "156782343",
+    "nombre": "Diego",
+    "apellidos": "Salinas Miranda",
+    "correo": "d.salinas@duoc.cl",
+    "fechaNacimiento": "1995-11-02",
+    "tipo": "administrador",
+    "region": "05",
+    "comuna": "05109",
+    "direccion": "Calle Valparaiso 567, Vina del Mar"
+  },
+  {
+    "run": "201234565",
+    "nombre": "Valentina",
+    "apellidos": "Cortes Aguilera",
+    "correo": "v.cortes@duoc.cl",
+    "fechaNacimiento": "2001-07-23",
+    "tipo": "vendedor",
+    "region": "13",
+    "comuna": "13119",
+    "direccion": "Pasaje Los Aromos 89, Villa El Bosque"
+  },
+  {
+    "run": "98765433",
+    "nombre": "Nicolas",
+    "apellidos": "Herrera Pinto",
+    "correo": "nicolas.herrera@gmail.com",
+    "fechaNacimiento": "1992-01-30",
+    "tipo": "vendedor",
+    "region": "08",
+    "comuna": "08101",
+    "direccion": "OHiggins 2210, oficina 45"
+  },
+  {
+    "run": "176543213",
+    "nombre": "Josefa",
+    "apellidos": "Navarro Lillo",
+    "correo": "josefa.navarro@gmail.com",
+    "fechaNacimiento": "1999-05-17",
+    "tipo": "cliente",
+    "region": "13",
+    "comuna": "13110",
+    "direccion": "Avenida Vicuna Mackenna 8400, casa 12"
+  },
+  {
+    "run": "16789013K",
+    "nombre": "Matias",
+    "apellidos": "Fuentes Rios",
+    "correo": "matias.fuentes@gmail.com",
+    "fechaNacimiento": "1997-09-08",
+    "tipo": "cliente",
+    "region": "14",
+    "comuna": "14101",
+    "direccion": "Calle Yungay 340, Isla Teja"
+  },
+  {
+    "run": "212345660",
+    "nombre": "Antonia",
+    "apellidos": "Vergara Soto",
+    "correo": "antonia.vergara@duoc.cl",
+    "fechaNacimiento": "2003-12-05",
+    "tipo": "cliente",
+    "region": "13",
+    "comuna": "13114",
+    "direccion": "Apoquindo 4500, torre B, departamento 1503"
+  },
+  {
+    "run": "190110222",
+    "nombre": "Ignacio",
+    "apellidos": "Munoz Tapia",
+    "correo": "ignacio.munoz@gmail.com",
+    "fechaNacimiento": null,
+    "tipo": "cliente",
+    "region": "10",
+    "comuna": "10101",
+    "direccion": "Camino a Chinquihue 1890"
+  }
+]

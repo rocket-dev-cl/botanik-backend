@@ -1,0 +1,140 @@
+[
+  {
+    "id": "suculenta",
+    "nombre": "Suculenta",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "cactus",
+    "nombre": "Cactus",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "arbol",
+    "nombre": "Árbol",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "arbusto",
+    "nombre": "Arbusto",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "enredadera",
+    "nombre": "Enredadera",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "colgante",
+    "nombre": "Colgante",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "con-flor",
+    "nombre": "Con flor",
+    "categoria": "plantas",
+    "eje": "tipo"
+  },
+  {
+    "id": "aromatica",
+    "nombre": "Aromática",
+    "categoria": "plantas",
+    "eje": "uso"
+  },
+  {
+    "id": "comestible",
+    "nombre": "Comestible",
+    "categoria": "plantas",
+    "eje": "uso"
+  },
+  {
+    "id": "poca-luz",
+    "nombre": "Tolera poca luz",
+    "categoria": "plantas",
+    "eje": "cuidado"
+  },
+  {
+    "id": "pleno-sol",
+    "nombre": "Pleno sol",
+    "categoria": "plantas",
+    "eje": "cuidado"
+  },
+  {
+    "id": "bajo-riego",
+    "nombre": "Bajo riego",
+    "categoria": "plantas",
+    "eje": "cuidado"
+  },
+  {
+    "id": "apta-mascotas",
+    "nombre": "Apta para mascotas",
+    "categoria": "plantas",
+    "eje": "beneficio"
+  },
+  {
+    "id": "purificadora",
+    "nombre": "Purifica el aire",
+    "categoria": "plantas",
+    "eje": "beneficio"
+  },
+  {
+    "id": "autorriego",
+    "nombre": "Autorriego",
+    "categoria": "maceteros",
+    "eje": "caracteristica"
+  },
+  {
+    "id": "ceramica",
+    "nombre": "Cerámica",
+    "categoria": "maceteros",
+    "eje": "material"
+  },
+  {
+    "id": "plastico",
+    "nombre": "Plástico",
+    "categoria": "maceteros",
+    "eje": "material"
+  },
+  {
+    "id": "fibra",
+    "nombre": "Fibra",
+    "categoria": "maceteros",
+    "eje": "material"
+  },
+  {
+    "id": "universal",
+    "nombre": "Universal",
+    "categoria": "sustratos-fertilizantes",
+    "eje": "uso"
+  },
+  {
+    "id": "cactus-suculentas",
+    "nombre": "Cactus y suculentas",
+    "categoria": "sustratos-fertilizantes",
+    "eje": "uso"
+  },
+  {
+    "id": "liquido",
+    "nombre": "Líquido",
+    "categoria": "sustratos-fertilizantes",
+    "eje": "formato"
+  },
+  {
+    "id": "solido",
+    "nombre": "Sólido",
+    "categoria": "sustratos-fertilizantes",
+    "eje": "formato"
+  },
+  {
+    "id": "organico",
+    "nombre": "Orgánico",
+    "categoria": "sustratos-fertilizantes",
+    "eje": "origen"
+  }
+]
