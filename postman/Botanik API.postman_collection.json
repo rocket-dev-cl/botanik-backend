@@ -1,0 +1,1699 @@
+{
+  "info": {
+    "name": "Botanik API",
+    "description": "Pruebas de la API REST de Botanik. Ejecutar en orden: los logins guardan los tokens en variables de la coleccion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "tokenVendedor",
+      "value": ""
+    },
+    {
+      "key": "tokenCliente",
+      "value": ""
+    },
+    {
+      "key": "tokenFalso",
+      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmYWxzbyJ9.firma-falsa"
+    },
+    {
+      "key": "numeroBoleta",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticacion",
+      "item": [
+        {
+          "name": "Login administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Entrega un JWT\", function () { pm.expect(pm.response.json().tokenAcceso).to.match(/^ey/); });\npm.collectionVariables.set(\"tokenAdmin\", pm.response.json().tokenAcceso);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"camila.rojas@profesor.duoc.cl\",\n  \"contrasena\": \"botanik123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Entrega un JWT\", function () { pm.expect(pm.response.json().tokenAcceso).to.match(/^ey/); });\npm.collectionVariables.set(\"tokenVendedor\", pm.response.json().tokenAcceso);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"v.cortes@duoc.cl\",\n  \"contrasena\": \"botanik123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Entrega un JWT\", function () { pm.expect(pm.response.json().tokenAcceso).to.match(/^ey/); });\npm.collectionVariables.set(\"tokenCliente\", pm.response.json().tokenAcceso);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"josefa.navarro@gmail.com\",\n  \"contrasena\": \"botanik123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login con contrasena incorrecta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Mensaje generico\", function () { pm.expect(pm.response.json().mensaje).to.eql(\"Correo o contrasena incorrectos.\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"camila.rojas@profesor.duoc.cl\",\n  \"contrasena\": \"malaclave\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Usuario de la sesion (yo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Es el cliente\", function () { pm.expect(pm.response.json().tipo).to.eql(\"cliente\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/yo",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "yo"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Usuario de la sesion sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/auth/yo",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "yo"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Token falso en ruta publica",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFalso}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Productos",
+      "item": [
+        {
+          "name": "Listar productos (publico)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Trae el catalogo\", function () { pm.expect(pm.response.json().length).to.be.at.least(46); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Obtener un producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Es la Monstera\", function () { pm.expect(pm.response.json().nombre).to.eql(\"Monstera deliciosa\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/productos/PL-001",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "PL-001"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Producto inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/productos/XX-999",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "XX-999"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Productos en stock critico (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos/criticos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "criticos"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Productos en stock critico (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos/criticos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "criticos"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Crear producto sin sesion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 19990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear producto como vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 19990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear producto con datos invalidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Indica el campo con error\", function () { pm.expect(pm.response.json().errores).to.have.property(\"nombre\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"X\",\n  \"nombre\": \"\",\n  \"precio\": -1,\n  \"stock\": 1,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear producto (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 19990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear producto con codigo repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 19990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Precio actualizado\", function () { pm.expect(pm.response.json().precioOferta).to.eql(14990); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos/PL-990",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "PL-990"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 17990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"interior\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\",\n  \"precioOferta\": 14990\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar con subcategoria de otra categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos/PL-990",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "PL-990"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PL-990\",\n  \"nombre\": \"Ficus lyrata\",\n  \"descripcion\": \"Planta de prueba creada desde Postman.\",\n  \"precio\": 19990,\n  \"stock\": 6,\n  \"stockCritico\": 2,\n  \"categoria\": \"plantas\",\n  \"subcategoria\": \"poda\",\n  \"etiquetas\": [\n    \"arbol\"\n  ],\n  \"destacado\": false,\n  \"imagen\": \"img/productos/pl-001.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/productos/PL-990",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "productos",
+                "PL-990"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Categorias y regiones",
+      "item": [
+        {
+          "name": "Listar categorias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/categorias",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Listar etiquetas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/etiquetas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "etiquetas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Listar regiones con comunas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"16 regiones\", function () { pm.expect(pm.response.json().length).to.eql(16); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/regiones",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "regiones"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Crear categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/categorias",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"semillas\",\n  \"nombre\": \"Semillas\",\n  \"subcategorias\": [\n    {\n      \"id\": \"hortalizas\",\n      \"nombre\": \"Hortalizas\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/categorias/semillas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "categorias",
+                "semillas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Semillas y bulbos\",\n  \"subcategorias\": [\n    {\n      \"id\": \"hortalizas\",\n      \"nombre\": \"Hortalizas\"\n    },\n    {\n      \"id\": \"flores\",\n      \"nombre\": \"Flores\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar categoria con productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/categorias/plantas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "categorias",
+                "plantas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Eliminar categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/categorias/semillas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "categorias",
+                "semillas"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Usuarios",
+      "item": [
+        {
+          "name": "Listar usuarios (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Listar usuarios (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Ver mi propio usuario (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios/176543213",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios",
+                "176543213"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Ver otro usuario (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios/123456785",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios",
+                "123456785"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Crear usuario con RUN invalido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Explica el digito verificador\", function () { pm.expect(pm.response.json().errores.run).to.include(\"digito verificador\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"run\": \"19011022K\",\n  \"nombre\": \"Ana\",\n  \"apellidos\": \"Paz\",\n  \"correo\": \"ana.paz@gmail.com\",\n  \"contrasena\": \"clave1\",\n  \"tipo\": \"cliente\",\n  \"region\": \"13\",\n  \"comuna\": \"13123\",\n  \"direccion\": \"Los Crisantemos 123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"run\": \"22333444K\",\n  \"nombre\": \"Ana\",\n  \"apellidos\": \"Paz\",\n  \"correo\": \"ana.paz.postman@gmail.com\",\n  \"contrasena\": \"clave1\",\n  \"tipo\": \"vendedor\",\n  \"region\": \"13\",\n  \"comuna\": \"13123\",\n  \"direccion\": \"Los Crisantemos 123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear usuario con correo repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"run\": \"187654327\",\n  \"nombre\": \"Ana\",\n  \"apellidos\": \"Paz\",\n  \"correo\": \"ana.paz.postman@gmail.com\",\n  \"contrasena\": \"clave1\",\n  \"tipo\": \"cliente\",\n  \"region\": \"13\",\n  \"comuna\": \"13123\",\n  \"direccion\": \"Los Crisantemos 123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios/22333444K",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios",
+                "22333444K"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Maria\",\n  \"apellidos\": \"Paz\",\n  \"correo\": \"ana.paz.postman@gmail.com\",\n  \"tipo\": \"vendedor\",\n  \"region\": \"13\",\n  \"comuna\": \"13123\",\n  \"direccion\": \"Los Crisantemos 456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Historial de compras propio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios/176543213/boletas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios",
+                "176543213",
+                "boletas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Eliminar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios/22333444K",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "usuarios",
+                "22333444K"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Boletas",
+      "item": [
+        {
+          "name": "Comprar como invitado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Calcula el descuento\", function () { pm.expect(pm.response.json().descuento).to.eql(899); });\npm.collectionVariables.set(\"numeroBoleta\", pm.response.json().numero);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro\",\n  \"apellidos\": \"Soto\",\n  \"correo\": \"pedro.soto@gmail.com\",\n  \"region\": \"13\",\n  \"comuna\": \"13101\",\n  \"direccion\": \"Los Crisantemos 123\",\n  \"cupon\": \"BOTANIK10\",\n  \"lineas\": [\n    {\n      \"codigo\": \"HR-002\",\n      \"cantidad\": 1\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Comprar sin stock suficiente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro\",\n  \"apellidos\": \"Soto\",\n  \"correo\": \"pedro.soto@gmail.com\",\n  \"region\": \"13\",\n  \"comuna\": \"13101\",\n  \"direccion\": \"Los Crisantemos 123\",\n  \"lineas\": [\n    {\n      \"codigo\": \"SF-005\",\n      \"cantidad\": 1\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar boletas (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Listar boletas (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Ver una boleta (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas/ORD-1001",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas",
+                "ORD-1001"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Cambiar estado (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 403\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenVendedor}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas/{{numeroBoleta}}/estado",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas",
+                "{{numeroBoleta}}",
+                "estado"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"despachada\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas/{{numeroBoleta}}/estado",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas",
+                "{{numeroBoleta}}",
+                "estado"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"cancelada\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reabrir una boleta cancelada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/boletas/{{numeroBoleta}}/estado",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "boletas",
+                "{{numeroBoleta}}",
+                "estado"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"pendiente\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
