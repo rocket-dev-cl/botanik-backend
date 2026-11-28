@@ -1,0 +1,12 @@
+# Normaliza los finales de linea: LF en el repositorio, nativo en el working tree.
+# Evita diffs completos por CRLF cuando trabajan varias personas en Windows.
+* text=auto eol=lf
+
+# El wrapper de Maven: el script de Unix siempre LF, el de Windows siempre CRLF.
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Binarios: nunca normalizar
+*.jar binary
+*.png binary
+*.jpg binary
